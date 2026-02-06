@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manufacturing Digital Twin – Demo Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f4f6fa; }
+    .app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .nav { background: #0b1c2d; color: #fff; padding: 20px; }
+    .nav h2 { margin-bottom: 24px; font-size: 20px; }
+    .nav button { width: 100%; padding: 12px; margin-bottom: 10px; border: none; border-radius: 6px; background: #1f3a56; color: #fff; cursor: pointer; }
+    .nav button:hover { background: #305a84; }
+    .content { padding: 24px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .kpi { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 4px 8px rgba(0,0,0,0.06); }
+    .kpi span { color: #6b7280; font-size: 13px; }
+    .kpi h1 { margin: 8px 0 0; font-size: 30px; }
+    .panel { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.06); margin-bottom: 24px; }
+    .twin { text-align: center; padding: 40px; }
+    footer { text-align: center; font-size: 12px; color: #6b7280; }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Navigation -->
+  <aside class="nav">
+    <h2>🏭 Digital Twin</h2>
+    <button>Plant Dashboard</button>
+    <button>Machines</button>
+    <button>Predictive Maintenance</button>
+    <button>Energy Monitoring</button>
+    <button>Quality Analytics</button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- KPI Row -->
+    <section class="kpis">
+      <div class="kpi">
+        <span>Overall Equipment Effectiveness</span>
+        <h1>88%</h1>
+      </div>
+      <div class="kpi">
+        <span>Running Machines</span>
+        <h1>22 / 24</h1>
+      </div>
+      <div class="kpi">
+        <span>Active Alerts</span>
+        <h1>2</h1>
+      </div>
+      <div class="kpi">
+        <span>Energy Usage (Today)</span>
+        <h1>1.6 MWh</h1>
+      </div>
+    </section>
+
+    <!-- Chart -->
+    <section class="panel">
+      <h3>Production Efficiency Trend</h3>
+      <canvas id="trendChart"></canvas>
+    </section>
+
+    <!-- Digital Twin Placeholder -->
+    <section class="panel twin">
+      <h2>🧠 Digital Twin View</h2>
+      <p>Virtual representation of the factory synchronized with operational data</p>
+      <p><em>3D simulation / live IoT data placeholder</em></p>
+    </section>
+
+    <footer>
+      Demo Portal – Simulated data | Easy deployment (single HTML file)
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  const ctx = document.getElementById('trendChart');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+      datasets: [{
+        data: [81, 84, 79, 87, 90],
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } }
+    }
+  });
+</script>
+
+</body>
+</html>
